@@ -79,16 +79,20 @@ test('import preview can be cancelled without saving; confirmation opens receive
  const input=root.querySelector<HTMLInputElement>('input[accept=".nexttime,.json"]')!;
  const legacy={format:'nexttime-pwa',version:1,title:'导入确认测试',date:null,location:'',songs:[],links:[],note:'预览时不保存',fragments:[]};
  const file=new File([JSON.stringify(legacy)],'old.nexttime',{type:'application/json'});
+ // Exercise a slow first file read instead of assuming a fixed number of event-loop turns.
+ const readText=file.text.bind(file);
+ vi.spyOn(file,'text').mockImplementationOnce(async()=>{await new Promise(resolve=>setTimeout(resolve,900));return readText();});
  Object.defineProperty(input,'files',{value:[file],configurable:true});input.dispatchEvent(new Event('change',{bubbles:true}));
  await settle();
- // Loading the offline schema chunk may take a separate turn in the test runner.
- for(let i=0;i<30&&!root.querySelector('.archive-preview[open]');i++)await settle();
- expect(root.querySelector('.archive-preview[open]')?.textContent).toContain('旧版 PWA');
+ // File I/O and cold schema loading can outlast a fixed number of settle() calls.
+ await vi.waitFor(()=>expect(root.querySelector('.archive-preview[open]')?.textContent).toContain('旧版 PWA'),{timeout:4000,interval:20});
  const db=new MemoryStore();expect(await db.listReceived()).toHaveLength(0);
  click(root.querySelector<HTMLElement>('.archive-preview')!,'取消');await settle();expect(await db.listReceived()).toHaveLength(0);
- input.dispatchEvent(new Event('change',{bubbles:true}));await settle();
- click(root.querySelector<HTMLElement>('.archive-preview')!,'确认导入');await settle();
- expect(await db.listReceived()).toHaveLength(1);
+ input.dispatchEvent(new Event('change',{bubbles:true}));
+ await vi.waitFor(()=>expect(root.querySelector('.archive-preview[open]')).not.toBeNull(),{timeout:4000,interval:20});
+ click(root.querySelector<HTMLElement>('.archive-preview')!,'确认导入');
+ await vi.waitFor(async()=>expect(await db.listReceived()).toHaveLength(1),{timeout:4000,interval:20});
+ await vi.waitFor(()=>expect(root.textContent).toContain('预览时不保存'),{timeout:4000,interval:20});
  expect(root.textContent).toContain('预览时不保存');expect(root.textContent).not.toContain('找不到这条记录');db.close();
 });
 
