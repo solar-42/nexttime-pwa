@@ -1,0 +1,248 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "94672bfe-49ac-57f6-932e-9daaf903bd3f",
+    "kind": "source",
+    "revision": 1,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [],
+    "data": {
+      "title": "协议自创测试资料（非真实演出）",
+      "sourceType": "community",
+      "url": "https://example.com/fddm-demo",
+      "retrievedAt": "2026-11-29T00:00:00Z",
+      "contentAsOf": "2026-11",
+      "licenseNotice": "仅用于协议测试；歌词示例为自创文本。",
+      "artifactSha256": null
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "d69f0203-36a4-581b-8427-1c79d0eebdeb",
+    "kind": "artist",
+    "revision": 1,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [
+      {
+        "sourceId": "94672bfe-49ac-57f6-932e-9daaf903bd3f",
+        "locator": "自创示例",
+        "fields": [
+          "/data"
+        ]
+      }
+    ],
+    "data": {
+      "name": "示例乐队",
+      "aliases": [],
+      "artistType": "group",
+      "links": []
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "7f6e2f75-404a-57b6-86de-4042e32b6f66",
+    "kind": "song",
+    "revision": 1,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [
+      {
+        "sourceId": "94672bfe-49ac-57f6-932e-9daaf903bd3f",
+        "locator": "自创示例",
+        "fields": [
+          "/data"
+        ]
+      }
+    ],
+    "data": {
+      "title": "示例歌曲：灯光亮起",
+      "aliases": [],
+      "language": "zh-Hans",
+      "credits": [
+        {
+          "role": "lyricist",
+          "name": "协议示例作者",
+          "artistId": null
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "6428fd14-96cc-518f-9bce-54d169a2979e",
+    "kind": "recording",
+    "revision": 1,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [
+      {
+        "sourceId": "94672bfe-49ac-57f6-932e-9daaf903bd3f",
+        "locator": "自创示例",
+        "fields": [
+          "/data"
+        ]
+      }
+    ],
+    "data": {
+      "title": "灯光亮起（录音室版示例）",
+      "songIds": [
+        "7f6e2f75-404a-57b6-86de-4042e32b6f66"
+      ],
+      "performerIds": [
+        "d69f0203-36a4-581b-8427-1c79d0eebdeb"
+      ],
+      "versionType": "studio",
+      "durationMs": 180000,
+      "sourceEventId": null,
+      "links": []
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "93cd8274-743b-5982-b569-d0b527cb4339",
+    "kind": "album",
+    "revision": 1,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [
+      {
+        "sourceId": "94672bfe-49ac-57f6-932e-9daaf903bd3f",
+        "locator": "自创示例",
+        "fields": [
+          "/data"
+        ]
+      }
+    ],
+    "data": {
+      "title": "示例专辑",
+      "artistIds": [
+        "d69f0203-36a4-581b-8427-1c79d0eebdeb"
+      ],
+      "releaseType": "ep",
+      "edition": "示例版",
+      "releaseDate": "2026-11",
+      "tracks": [
+        {
+          "id": "0db70dc6-0f14-5cdb-98ba-11eed5ad4465",
+          "disc": 1,
+          "number": 1,
+          "title": "灯光亮起",
+          "recordingId": "6428fd14-96cc-518f-9bce-54d169a2979e"
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "aacb3d10-692e-52d7-a460-35045eb4ca03",
+    "kind": "event",
+    "revision": 1,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [
+      {
+        "sourceId": "94672bfe-49ac-57f6-932e-9daaf903bd3f",
+        "locator": "自创示例",
+        "fields": [
+          "/data"
+        ]
+      }
+    ],
+    "data": {
+      "title": "示例城市专场（非真实场次）",
+      "artistIds": [
+        "d69f0203-36a4-581b-8427-1c79d0eebdeb"
+      ],
+      "performanceType": "concert",
+      "originalType": "巡演专场",
+      "status": "completed",
+      "time": {
+        "date": "2026-11-28",
+        "startsAt": null,
+        "timeZone": "Asia/Shanghai"
+      },
+      "location": {
+        "mode": "physical",
+        "countryCode": "CN",
+        "region": "上海市",
+        "city": "上海市",
+        "venue": null,
+        "address": null,
+        "coordinates": null,
+        "mapUrl": null
+      },
+      "setlistStatus": "partial",
+      "setlist": [
+        {
+          "id": "aaa1f03b-2a6a-5a28-9413-7c764bda2eeb",
+          "position": 1,
+          "section": "main",
+          "performerIds": [
+            "d69f0203-36a4-581b-8427-1c79d0eebdeb"
+          ],
+          "parts": [
+            {
+              "songId": "7f6e2f75-404a-57b6-86de-4042e32b6f66",
+              "title": "灯光亮起",
+              "recordingId": null
+            }
+          ],
+          "note": null
+        }
+      ],
+      "links": []
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "9ebfc2d1-cb23-580f-8d8e-6b4f7bfc845f",
+    "kind": "lyrics",
+    "revision": 1,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [
+      {
+        "sourceId": "94672bfe-49ac-57f6-932e-9daaf903bd3f",
+        "locator": "自创示例",
+        "fields": [
+          "/data"
+        ]
+      }
+    ],
+    "data": {
+      "songId": "7f6e2f75-404a-57b6-86de-4042e32b6f66",
+      "recordingId": "6428fd14-96cc-518f-9bce-54d169a2979e",
+      "language": "zh-Hans",
+      "variant": "original",
+      "basedOnLyricsId": null,
+      "format": "line_timed",
+      "availability": "included",
+      "offsetMs": 0,
+      "rights": {
+        "status": "licensed",
+        "license": "CC0-1.0",
+        "attribution": "协议示例作者",
+        "evidenceUrl": "https://example.com/fddm-demo-permission"
+      },
+      "links": [],
+      "lines": [
+        {
+          "id": "49500b3d-d08c-5120-8de2-72218c2038a9",
+          "text": "灯光亮起，我们把今天写成回忆。",
+          "startMs": 1000,
+          "endMs": 6000
+        }
+      ]
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "0d674702-9e1b-56c4-aa84-c3067cb89c92",
+    "kind": "tombstone",
+    "revision": 2,
+    "updatedAt": "2026-11-29T00:00:00Z",
+    "sources": [],
+    "data": {
+      "originalKind": "event",
+      "reason": "duplicate",
+      "replacedBy": "aacb3d10-692e-52d7-a460-35045eb4ca03"
+    }
+  }
+]

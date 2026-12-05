@@ -1,0 +1,2 @@
+- Land outline from Natural Earth 1:110m Land, v5.1.2, public domain. Source: https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson
+- City reference coordinates from GeoNames `cities500`, CC BY 4.0. Source: https://download.geonames.org/export/dump/cities500.zip. The JSON records the original GeoNames identifier. These coordinates identify the city or district, not a venue.

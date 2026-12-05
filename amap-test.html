@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex"><title>高德地图测试 · NextTime</title><script type="module" src="/src/amap-test/main.ts"></script></head>
+<body><main>
+<a href="/#settings">← 返回设置</a>
+<h1>高德地图与地点搜索</h1><p>请关闭代理，分别在 Wi-Fi 和蜂窝网络下测试。地图由高德 JS API 2.0 加载，安全鉴权与地点搜索经 NextTime 转发。</p>
+<p id="version" class="muted"></p>
+<section><h2>1 · 加载地图</h2><p>加载后检查道路和地名是否可见，再拖动、缩放或点击地图选点。本页不修改演出数据。</p><button id="start">加载测试地图</button> <button id="reload" type="button">刷新重试</button><p id="sdk-status" role="status">SDK：尚未加载</p><p id="map-status" role="status">底图：尚未加载</p><div id="map" role="region" aria-label="高德测试地图" hidden></div><p id="point" class="muted">点击地图或拖动标记，可查看 GCJ-02 经纬度。</p></section>
+<section><h2>2 · 点击式地点搜索</h2><form id="search-form"><label for="query">地点或地址</label><div class="search-row"><input id="query" type="search" minlength="2" maxlength="100" placeholder="例如：北京大学 东南门" required><button id="search" type="submit" disabled>搜索</button></div></form><p class="muted">先加载地图。仅点击搜索时向高德提交关键词，不在输入过程中发送请求。选择候选可定位场馆或入口。</p><p id="search-status" role="status">尚未搜索</p><ul id="results"></ul></section>
+<section><h2>3 · 测试记录</h2><p>加载完成事件不代表所有道路和文字都已显示，请同时观察地图画面。失败信息会保留在下面，可复制给开发者。</p><button id="copy" type="button">复制诊断记录</button><p id="copy-status" role="status"></p><pre id="log" tabindex="0" aria-label="诊断记录"></pre></section>
+</main></body></html>

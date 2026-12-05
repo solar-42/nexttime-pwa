@@ -1,0 +1,10 @@
+export function validateManifest(value: any): void;
+export function parseJson(value: string | Uint8Array): any;
+export function hash(value: string | Uint8Array): string;
+export function jcs(value: any): string;
+export function expectedEntries(value: any): {partition: string;sha256:string;bytes:number;mimeType:string}[];
+export function partitionScope(value: any): string;
+export function partitionHashes(value: any): any;
+export const LIMITS: {manifest:number;package:number;blob:number;entries:number};
+export function collectMediaFiles(records:any[]):any[];
+export function verifyMediaBytes(file:any,bytes:Uint8Array):void;

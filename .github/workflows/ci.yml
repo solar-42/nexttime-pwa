@@ -1,0 +1,36 @@
+name: Check source and build
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pwa
+      - uses: actions/checkout@v4
+        with:
+          repository: solar-42/fddm
+          ref: 717fe29e314d83b4c6997f8094b03bbbf0e49c67
+          path: fddm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pwa/package-lock.json
+      - run: npm ci
+        working-directory: fddm
+      - run: npm ci
+        working-directory: pwa
+      - run: npm run check:public
+        working-directory: pwa
+      - run: npm test
+        working-directory: pwa
+      - run: npm run build && npm run check:dist
+        working-directory: pwa
+        env:
+          VITE_APP_ORIGIN: https://nexttime.example.com
+          VITE_ENABLE_LEGACY_CLOUDKIT: 'false'

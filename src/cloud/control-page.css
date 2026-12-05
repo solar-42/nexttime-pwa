@@ -1,0 +1,10 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #233b30; background: #f5f2eb; }
+body { margin: 0; padding: 24px; }
+main { max-width: 760px; margin: 24px auto; }
+p { line-height: 1.7; }
+a { color: #315c45; }
+button { min-height: 44px; padding: 10px 16px; margin: 4px 8px 4px 0; border: 1px solid #526658; border-radius: 8px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+label { display: block; margin: 16px 0 8px; }
+textarea { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #526658; border-radius: 8px; font: 13px/1.6 monospace; resize: vertical; }
+:focus-visible { outline: 3px solid #678437; outline-offset: 3px; }

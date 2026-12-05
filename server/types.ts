@@ -1,0 +1,3 @@
+export interface D1Statement {bind(...values:unknown[]):D1Statement;first<T=Record<string,unknown>>():Promise<T|null>;run():Promise<unknown>}
+export interface D1Database {prepare(sql:string):D1Statement}
+export interface Env {DB?:D1Database;APP_ORIGIN?:string;AMAP_JS_KEY?:string;AMAP_SECURITY_CODE?:string;AMAP_RATE_LIMITER?:{limit(input:{key:string}):Promise<{success:boolean}>};APPLE_CLIENT_ID?:string;APPLE_TEAM_ID?:string;APPLE_KEY_ID?:string;APPLE_PRIVATE_KEY?:string;AUTH_RATE_LIMITER?:{limit(input:{key:string}):Promise<{success:boolean}>};MAPKIT_RATE_LIMITER?:{limit(input:{key:string}):Promise<{success:boolean}>};CATALOG_RATE_LIMITER?:{limit(input:{key:string}):Promise<{success:boolean}>};ASSETS?:{fetch(request:Request):Promise<Response>}}

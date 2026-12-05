@@ -1,0 +1,55 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' https://*.amap.com https://cdn.apple-cloudkit.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://*.amap.com https://*.autonavi.com https://*.opnavi.com data: blob: https://cdn.apple-cloudkit.com; connect-src 'self' blob: https://*.amap.com https://*.autonavi.com https://*.opnavi.com https://api.apple-cloudkit.com; frame-src https://*.amap.com https://*.autonavi.com https://*.opnavi.com https://idmsa.apple.com https://appleid.apple.com https://www.icloud.com; media-src 'self' blob:; worker-src 'self' blob: https://*.amap.com https://*.autonavi.com https://*.opnavi.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://appleid.apple.com
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/cloudkit-control.html
+  Cache-Control: no-cache
+/cloudkit-control
+  Cache-Control: no-cache
+/cloudkit-redirect-callback
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+/cloudkit-redirect-callback.html
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+/sw.js
+  Cache-Control: no-store
+/manifest.webmanifest
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/memories.html
+  Cache-Control: no-cache
+/product.webmanifest
+  Cache-Control: no-cache
+/memories
+  Cache-Control: no-cache
+/validation
+  Cache-Control: no-cache
+/validation.html
+  Cache-Control: no-cache
+/catalog/performances.json
+  Cache-Control: public, max-age=0, must-revalidate
+/mapkit-diagnostics.html
+  Cache-Control: no-cache
+/mapkit-diagnostics
+  Cache-Control: no-cache
+
+
+
+/amap-test
+  Cache-Control: no-cache
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://webapi.amap.com https://*.amap.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.amap.com https://*.autonavi.com https://*.is.autonavi.com https://*.opnavi.com; connect-src 'self' blob: https://*.amap.com https://*.autonavi.com https://*.is.autonavi.com https://*.opnavi.com; worker-src 'self' blob:; font-src 'self' data: https://*.amap.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+
+/amap-test.html
+  Cache-Control: no-cache
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://webapi.amap.com https://*.amap.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.amap.com https://*.autonavi.com https://*.is.autonavi.com https://*.opnavi.com; connect-src 'self' blob: https://*.amap.com https://*.autonavi.com https://*.is.autonavi.com https://*.opnavi.com; worker-src 'self' blob:; font-src 'self' data: https://*.amap.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'

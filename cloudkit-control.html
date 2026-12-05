@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>NextTime · 登录接口对照</title></head>
+<body><main>
+  <a href="/">返回 NextTime 验证页</a>
+  <h1>登录接口对照</h1>
+  <p>这是独立的只读检查页，直接调用 Apple 标准身份接口，不加载 CloudKit JS。只检查登录，不读取或修改你的记录。</p>
+  <p>先准备登录，再点击 Apple 登录按钮。完成后请保留本页并复制报告；不要同时在其他页面重复登录。</p>
+  <button id="prepare">准备对照登录</button>
+  <button id="login" hidden>使用 Apple 账号进行对照</button>
+  <button id="cancel" hidden>取消本次检查</button>
+  <p id="status" role="status">尚未开始。</p>
+  <h2>诊断报告</h2>
+  <p>仅在本页内存保留状态码、Apple 请求编号和一致性检查，不保留账号或凭证。刷新后清空。即使本页成功，也仍需回到主流程验证数据同步。</p>
+  <button id="copy">复制对照报告</button><span id="copy-status" role="status"></span>
+  <label for="report">可手动复制的报告</label><textarea id="report" readonly rows="18" spellcheck="false"></textarea>
+</main><script type="module" src="/src/cloud/control-page.ts"></script></body>
+</html>

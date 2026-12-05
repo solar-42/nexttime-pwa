@@ -1,0 +1,9 @@
+{
+ "name":"nexttime-cf-local-validation",
+ "main":"server/index.ts",
+ "compatibility_date":"2026-11-27",
+ "assets":{"directory":"./dist","binding":"ASSETS","run_worker_first":["/api/*","/_AMapService/*"]},
+ "vars":{"APP_ORIGIN":"https://localhost:8787"},
+ "d1_databases":[{"binding":"DB","database_name":"nexttime-validation-local","database_id":"00000000-0000-0000-0000-000000000001","migrations_dir":"migrations"}],
+ "ratelimits":[{"name":"CATALOG_RATE_LIMITER","namespace_id":"1003","simple":{"limit":60,"period":60}},{"name":"AUTH_RATE_LIMITER","namespace_id":"1001","simple":{"limit":30,"period":60}},{"name":"MAPKIT_RATE_LIMITER","namespace_id":"1002","simple":{"limit":1200,"period":60}}]
+}

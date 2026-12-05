@@ -1,0 +1,38 @@
+# Credentials, machine state and local deployment targets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.local/
+.wrangler/
+*.pem
+*.key
+*.p8
+myinfo.md
+# Dependencies and generated outputs
+node_modules/
+dist/
+artifacts/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+*.log
+# Personal archives, original photos and legacy catalog exports
+*.nexttime
+*.xlsx
+*.xls
+src/memories/assets/*.jpg
+src/memories/assets/*.jpeg
+src/memories/data/concerts.json
+src/memories/data/concert-types.json
+# Machine-specific or obsolete operations notes
+配置说明.md
+# Superseded local operations, retained on the owner's machine only
+wrangler.jsonc
+scripts/import-concerts.py
+scripts/catalog-browser-validation.mjs
+scripts/product-stage-browser-validation.mjs
+scripts/verify-archive-interop.mjs

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="robots" content="noindex"><title>OSM 地图测试 · NextTime</title><script type="module" src="/src/osm-test/main.ts"></script></head>
+<body><main>
+<a href="/#settings">← 返回设置</a>
+<h1>OSM 地图与地点搜索</h1><p>先关闭代理，分别用 Wi-Fi 和蜂窝网络测试。底图从 OpenStreetMap 直连加载；地点搜索经 NextTime 转发并缓存。</p>
+<p id="version" class="muted"></p>
+<section><h2>1 · 底图直连</h2><p>点击后加载北京附近的道路与地名，再拖动、缩放观察。页面不会下载离线地图，也不会修改你的演出地点。</p><button id="start">加载测试地图</button><p id="tile-status" role="status">尚未加载</p><div id="map" role="region" aria-label="OSM 测试地图" hidden></div><p id="point" class="muted">点击地图或拖动标记，可查看该点经纬度。</p></section>
+<section><h2>2 · 点击式地点搜索</h2><form id="search-form"><label for="query">地点或地址</label><div class="search-row"><input id="query" type="search" minlength="2" maxlength="160" placeholder="例如：北京大学 东南门" required><button id="search" type="submit">搜索</button></div></form><p class="muted">输入城市与场馆名更容易区分结果；输入时不会请求搜索服务。搜索文字将发送至 Nominatim，请勿填写私人或敏感信息。</p><p id="search-status" role="status">点击搜索后显示候选地点。</p><ul id="results"></ul><p class="attribution">搜索数据与底图：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · 地点搜索：Nominatim</p></section>
+<section><h2>怎样判断效果</h2><p>底图：看是否有道路和地名，而不只是一个标记。搜索：选择候选后，检查标记是否位于正确的场馆或入口。</p><p>搜索成功不等于底图加载成功。找不到具体入口时可尝试城市＋场馆名称；公开资料可能缺少部分地点。</p></section>
+</main></body></html>

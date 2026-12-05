@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex" />
+  <title>NextTime · URL Redirect 对照</title>
+</head>
+<body><main>
+  <a href="/">返回 NextTime 验证页</a>
+  <h1>CloudKit URL Redirect 对照</h1>
+  <p>在当前标签完成 Apple 登录，Apple 会跳回此页。此检查只核验登录身份。</p>
+  <button id="login">使用 Apple 账号登录</button>
+  <p id="status" role="status">尚未开始。</p>
+  <h2>诊断报告</h2>
+  <button id="copy">复制对照报告</button><span id="copy-status" role="status"></span>
+  <label for="report">可手动复制的报告</label><textarea id="report" readonly rows="18" spellcheck="false"></textarea>
+</main><script type="module" src="/src/cloud/redirect-page.ts"></script></body>
+</html>

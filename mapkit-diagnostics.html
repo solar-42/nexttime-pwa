@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f2eb" />
+  <meta name="robots" content="noindex" />
+  <title>Apple 地图诊断 · NextTime</title>
+  <script type="module" src="/src/mapkit-diagnostics/main.ts"></script>
+</head>
+<body>
+<main>
+  <a class="back" href="/#settings">← 返回设置</a>
+  <header><p class="eyebrow">NEXTTIME · 连接检查</p><h1>Apple 地图诊断</h1>
+  <p>一步步找到地图停在哪里。请分别用 Wi-Fi 和蜂窝网络运行，并保留报告以便对照。</p>
+  <p id="version" class="muted"></p></header>
+  <section class="panel" aria-labelledby="input-title">
+    <h2 id="input-title">开始一次检查</h2>
+    <p>默认使用当前版本配置的令牌。检查会向 Apple 加载地图，可能产生流量。</p>
+    <label for="transport">连接方式</label>
+    <select id="transport" aria-describedby="transport-note"><option value="cf-all">CF 中转鉴权与底图（实验）</option><option value="cf-relay">仅中转鉴权（对照）</option><option value="direct">浏览器直连 Apple（对照）</option></select>
+    <p id="transport-note" class="muted">完整实验中转鉴权、地图清单、瓦片与地图图标，SDK 及其他 Apple 服务仍直连。请关闭设备代理后测试；先观察道路与地名，再拖动、缩放，刷新页面可更换方式。</p>
+    <details id="token-options"><summary>临时替换令牌作对照</summary>
+      <label for="token">测试令牌（选填）</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="留空使用当前配置" aria-describedby="token-note" />
+      <p id="token-note" class="muted">仅用于本次 Apple 鉴权；中转模式会经本站 Worker 转发。不保存到账号、浏览器存储、网址或诊断报告，刷新后需重新输入。</p>
+    </details>
+    <div class="actions"><button id="start" type="button">开始诊断</button><button id="restart" type="button" class="secondary" hidden>刷新并重新检测</button></div>
+  </section>
+  <section class="panel" aria-labelledby="checks-title"><h2 id="checks-title">检查进度</h2>
+    <ol id="checks">
+      <li><strong>运行环境</strong><span id="environment-step">待检测</span></li>
+      <li><strong>令牌配置</strong><span id="token-step">待检测</span></li>
+      <li><strong>下载 MapKit SDK</strong><span id="sdk-step">待检测</span></li>
+      <li><strong>Apple 初始化与鉴权</strong><span id="auth-step">待检测</span></li>
+      <li><strong>底图显示</strong><span id="map-step">待检测</span></li>
+    </ol>
+    <details><summary>环境与令牌摘要</summary><dl id="metadata"></dl></details>
+  </section>
+  <section id="map-panel" class="panel" aria-labelledby="map-title" hidden><h2 id="map-title">底图检查</h2>
+    <p>固定测试点：北京 LIVERSE。定位点或 Apple 标志出现不代表底图成功，请观察是否有道路或地名。</p>
+    <div id="map" role="region" aria-label="Apple 测试地图"></div>
+    <div class="actions"><button id="visible" type="button">看到了道路 / 地名</button><button id="blank" type="button" class="secondary">仍是空白</button></div>
+  </section>
+  <section class="panel result" aria-labelledby="result-title"><h2 id="result-title">诊断结论</h2>
+    <p id="conclusion" role="status" aria-live="polite">点击“开始诊断”后显示结果。</p>
+    <p id="next-step" class="muted">本页不会读取你的回忆、账号或媒体。</p>
+  </section>
+  <section class="panel" aria-labelledby="network-title"><h2 id="network-title">Apple 请求与事件</h2>
+    <p class="muted">只显示请求类别、主机、状态和耗时，不记录令牌、请求正文或网址参数。HTTP 0 表示浏览器未取得可读响应；SDK 事件可能晚于请求返回。</p>
+    <ul id="events" class="events"><li>尚无记录</li></ul>
+    <p class="muted">这里只观察当前页面的请求；不据此估算完整 PWA 流量。</p>
+  </section>
+  <section class="panel" aria-labelledby="report-title"><h2 id="report-title">保留诊断报告</h2>
+    <div class="actions"><button id="copy" type="button" class="secondary" disabled>复制脱敏报告</button><button id="download" type="button" class="secondary" disabled>下载报告</button></div>
+    <p id="report-status" role="status"></p>
+    <details><summary>查看报告内容</summary><pre id="report">检查开始后生成。</pre></details>
+  </section>
+</main>
+</body>
+</html>
