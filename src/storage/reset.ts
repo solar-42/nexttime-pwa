@@ -3,7 +3,7 @@ export async function resetLocalData(): Promise<void> {
   // Enumerate first so permission failures are reported rather than silently skipped.
   const databases = typeof indexedDB.databases === 'function'
     ? (await indexedDB.databases()).flatMap(db => db.name ? [db.name] : [])
-    : ['nexttime-pwa-memories', 'nexttime-pwa-validation-v1'];
+    : ['nexttime-pwa-memories', 'nexttime-pwa-validation-v1', 'nexttime-pwa-sharing-drafts'];
   const root = typeof navigator.storage?.getDirectory === 'function' ? await navigator.storage.getDirectory() : undefined;
   const cacheNames = typeof caches !== 'undefined' ? await caches.keys() : [];
   const registrations = navigator.serviceWorker ? await navigator.serviceWorker.getRegistrations() : [];

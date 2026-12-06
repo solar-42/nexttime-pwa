@@ -24,7 +24,7 @@ export async function digestBlob(blob: Blob, options: TransferOptions = {}, cons
 export async function encodeArchive(content:any, blobs:Record<string,Blob>, options:TransferOptions = {}) {
   options.signal?.throwIfAborted();
   const manifest = {format:'nexttime.package',containerVersion:2,contentSchemaVersion:3,
-    packageId:crypto.randomUUID(),createdAt:new Date().toISOString(),generator:{name:'NextTime PWA',version:'0.14.0'},
+    packageId:crypto.randomUUID(),createdAt:new Date().toISOString(),generator:{name:'NextTime PWA',version:'0.15.0'},
     scope:partitionScope(content),partitionsSha256:partitionHashes(content),contentSha256:hash(jcs(content)),content,entries:expectedEntries(content)};
   validateManifest(manifest);
   const raw = new TextEncoder().encode(jcs(manifest));

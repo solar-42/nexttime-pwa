@@ -8,7 +8,8 @@ export interface PublicationSelection {
 export interface PublicationView {
   title:string; summary:string; publisher:PublicationIdentity;
   event:{title:string;date:string|null;country:string|null;region:string|null;city:string|null;venue:string|null;type:string|null;association:EventAssociation|null};
-  fragments:{id:string;title:string;text:string;dateTime:string|null;place:string|null;assetIds:string[];links:{title:string;url:string}[];credits:string[]}[];
+  background:{artists:string[];address:string|null;mapUrl:string|null;coordinates:string|null;startsAt:string|null;timeZone:string|null;originalType:string|null;status:string;mode:string;setlistStatus:string;songs:string[];links:{title:string;url:string}[];credits:string[];authors:string[]};
+  fragments:{id:string;title:string;text:string;dateTime:string|null;timeZone:string|null;stage:string;place:string|null;assetIds:string[];captions:{assetId:string;text:string}[];links:{title:string;url:string}[];credits:string[]}[];
   assets:{id:string;kind:'photo'|'video';mimeType:string;bytes:number;width:number|null;height:number|null;description:string;credits:string[]}[];
   coverAssetId:string|null;extraPreviewAssetIds:string[];
   photoCount:number;videoCount:number;fragmentCount:number;packageBytes:number;

@@ -55,3 +55,27 @@ test('consent binds bytes, metadata, cover and identity',()=>{
  expect(buildConsentHash(body)).toBe(hash(jcs(body)));
  expect(buildConsentHash({...body,title:'新标题'})).not.toBe(buildConsentHash(body));
 });
+
+test('combined libraries retain only the selected event and its referenced source authors',async()=>{
+ const first=await fixture(),second=await fixture();
+ const c=first.source.archive.manifest.content.private.content;
+ const other=second.source.archive.manifest.content.private.content;
+ // Construct a distinct second event/author with the standard exporter.
+ const otherFile=await shareFile({title:'SECOND_PRIVATE_EVENT',date:null,location:'秘密城市',songs:[],links:[],note:'第二份备忘',fragments:[]},{author:{id:crypto.randomUUID(),displayName:'另一个作者'}});
+ const otherSource=await readPublicationSource(otherFile,signal());const extra=otherSource.archive.manifest.content.private.content;
+ c.events.push(...extra.events);c.memories.push(...extra.memories);c.authors.push(...extra.authors);first.source.archive.manifest.content.private.scope='library_export';first.source.archive.manifest.content.private.rootEventIds.push(extra.events[0].id);
+ const file=await encodeArchive(first.source.archive.manifest.content,first.source.archive.blobs);const read=await readPublicationSource(new File([file],'library.nexttime'),signal());
+ expect(read.archive.manifest.content.private.content.events).toHaveLength(2);
+ const projected=projectSelection(read,first.selection,'library');const result=await encodeArchive(projected.content,projected.blobs);
+ expect(await result.text()).not.toContain('SECOND_PRIVATE_EVENT');expect(await result.text()).not.toContain('另一个作者');
+});
+
+test('attribution survives ID remapping without assigning the publisher as original author',async()=>{
+ const {source,selection}=await fixture();const c=source.archive.manifest.content.private.content;const attributed=crypto.randomUUID();
+ c.authors.push({id:attributed,displayName:'素材原作者'});c.assets[0].attribution=[{authorId:attributed,objectId:crypto.randomUUID(),revisionId:null,description:'获准转载，保留署名',url:'https://example.com/source'}];
+ const out=projectSelection(source,{...selection,publisher:{publisherId:'publisher-not-author',displayName:'发布者',avatarAssetId:null}},'credit');
+ expect(out.content.private.content.authors.map((a:any)=>a.displayName)).toContain('素材原作者');
+ expect(out.content.private.content.assets[0].attribution[0].description).toBe('获准转载，保留署名');
+ expect(out.content.private.content.authors.map((a:any)=>a.displayName)).not.toContain('发布者');
+ await encodeArchive(out.content,out.blobs);
+});

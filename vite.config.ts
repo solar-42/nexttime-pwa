@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
   // Validate configuration before Vite exposes any VITE_ variables to the client.
   publicConfiguration(loadEnv(mode, process.cwd(), ''));
   return {
-    define: { __PWA_VERSION__: JSON.stringify(`0.14.0+${Date.now().toString(36)}${randomUUID().slice(0, 4)}`) },
+    define: { __PWA_VERSION__: JSON.stringify(`0.15.0+${Date.now().toString(36)}${randomUUID().slice(0, 4)}`) },
     plugins: [vue(), VitePWA({
       strategies: 'injectManifest', srcDir: 'src', filename: 'sw.ts',
       registerType: 'prompt', injectRegister: false,

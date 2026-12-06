@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, nextTick, onMounted, onUnmounted, provide, reactive, ref, shallowRef, watch } from 'vue';
+import { defineAsyncComponent, computed, inject, nextTick, onMounted, onUnmounted, provide, reactive, ref, shallowRef, watch } from 'vue';
 import { useUpdates } from '../updates';
 import { catalog as emptyCatalog, concertCity, concertName, concertRegion, concertRegions, concertType, concertTypes, filterConcerts, regionFor, sortConcerts, type Concert, type ConcertType } from './catalog';
 import { loadLocalCatalog, type CatalogState } from './catalog-sync';
@@ -10,6 +10,9 @@ import { prepareAttachment } from './media';
 import { fillPhotoFields, isPhoto } from './photo-metadata';
 import ConcertRows from './ConcertRows.vue';
 import ArchivePreview from './ArchivePreview.vue';
+const PublicationComposer=defineAsyncComponent(()=>import('../sharing/PublicationComposer.vue'));
+const publicationFile=shallowRef<File>();
+const publicationBusy=ref(false);
 import SmallDialog from './SmallDialog.vue';
 import PhotoViewer from './PhotoViewer.vue';
 const photoViewer = ref<InstanceType<typeof PhotoViewer>>();
@@ -179,7 +182,7 @@ watch(() => [config.appearance, config.palette, config.resolution], () => {
   if (!persistPreferences()) error.value = '无法保存外观或回看设置，请重试。';
 });
 const version = __PWA_VERSION__;
-const updates = useUpdates(() => (transferring.value || importPreview.value || share.value || viewingPhoto.value || saving.value || catalogUpdating.value || detailsOpen.value || page.value === 'new' || fragmentDraft.value)
+const updates = useUpdates(() => (publicationBusy.value || page.value === 'publish' || transferring.value || importPreview.value || share.value || viewingPhoto.value || saving.value || catalogUpdating.value || detailsOpen.value || page.value === 'new' || fragmentDraft.value)
   ? (viewingPhoto.value ? '关闭照片后会更新应用。' : catalogUpdating.value ? '公共资料更新完成后会更新应用。' : '保存或退出编辑后会更新。') : '', async () => true);
 const nav = [
   { id: 'memories', label: '回忆', icon: 'book-open' }, { id: 'footprints', label: '足迹', icon: 'map-pin' },
@@ -217,7 +220,7 @@ const subtitles: Record<string, string> = {
   assistant: '当一切都终将被这个世界遗忘，请对我讲',
 };
 const scrollPositions = new Map<string, number>();
-const tab = computed(() => ({ new: 'memories', memory: 'memories', concert: 'concerts', received: 'memories' }[page.value] ?? page.value));
+const tab = computed(() => ({ new: 'memories', memory: 'memories', concert: 'concerts', received: 'memories', publish: 'memories' }[page.value] ?? page.value));
 const settingsOrigin = computed(() => nav.find(item => item.id === routeId.value) ?? nav[0]!);
 const settingsHref = computed(() => {
   const origin = page.value === 'settings' ? settingsOrigin.value.id : tab.value;
@@ -457,6 +460,13 @@ async function sharePublic() {
   const item=catalog.value.concerts.find(item=>item.id===concert.value?.id);if(!item)return;
   await previewShare(baseContent(item),'仅包含演出资料、歌单和现场链接',async()=>({scope:'public_event',publicSource:await publicSourceFor(item.id),event:{id:item.id,name:concertName(item),date:item.date,city:concertCity(item),venue:item.venue ?? null,address:item.address ?? undefined,mapUrl:item.mapUrl ?? undefined,point:item.point,type:concertType(item),region:concertRegion(item)}}));
 }
+async function preparePublicMemory(entry:MemoryEntry){
+ await transferTask(async options=>{
+  const item=catalog.value.concerts.find(item=>item.id===entry.event.concertId);
+  const file=await shareFile({...baseContent(item,entry),note:entry.memory.note,fragments:fragmentList.value},{...options,event:entry.event,memory:entry.memory,attachments:await store.listAttachments(entry.event.id),author:await store.transferAuthor(config.user.name)});
+  options.signal?.throwIfAborted();publicationFile.value=file;go('publish');
+ });
+}
 async function shareFull(entry: MemoryEntry) {
   const item=catalog.value.concerts.find(item=>item.id===entry.event.concertId);
   await previewShare({...baseContent(item,entry),note:entry.memory.note,fragments:fragmentList.value},'整场回忆：观演标记、备忘、片段及其照片和视频副本',
@@ -588,7 +598,7 @@ onUnmounted(() => {
         <section v-if="!loading && memoryFamily" v-show="wide || page === 'memories'" class="master-pane memory-master" aria-label="回忆列表">
           <div class="memory-tools">
             <div class="tabs" aria-label="回忆分类"><button v-for="item in [{ key: 'all', label: '全部' }, { key: 'pending', label: '待整理' }, { key: 'wish', label: '想去' }] as const" :key="item.key" :aria-pressed="category === item.key" @click="category = item.key">{{ item.label }}</button></div>
-            <a class="button primary" href="#new"><Icon name="plus" /> 记录一场</a>
+            <a class="button" href="#publish" @click="publicationFile=undefined">准备公开回忆</a><a class="button primary" href="#new"><Icon name="plus" /> 记录一场</a>
           </div>
           <form v-if="entries.length" class="filters" aria-label="筛选回忆" @submit.prevent>
             <label class="search-label">搜索回忆<input v-model="memoryFilter.query" type="search" placeholder="按演出名称搜索" /></label><div class="selects">
@@ -677,7 +687,7 @@ onUnmounted(() => {
               </article>
             </div>
             <p v-else-if="!fragmentDraft" class="source-note">可以记录路上、现场和散场后的片段。</p>
-            <div class="panel"><h2>分享与管理</h2><div class="actions"><button :disabled="saving || transferring" @click="shareFull(active)"><Icon name="share-2" /> 分享整场回忆</button><button v-if="concert" :disabled="saving || transferring" @click="sharePublic()">只分享公共资料</button><button v-if="fragmentList.length && !selectedShare" @click="selectedShare = []">选择片段分享</button><button v-if="selectedShare" :disabled="!selectedShare.length" @click="shareSelection(active)">分享选中的 {{ selectedShare.length }} 个</button><button v-if="selectedShare" @click="selectedShare = null">取消选择</button></div><button type="button" class="delete-memory" :disabled="saving" @click="deleteMemory(active)">删除这场回忆</button></div>
+            <div class="panel"><h2>分享与管理</h2><div class="actions"><button :disabled="saving || transferring" @click="preparePublicMemory(active)">准备公开分享</button><button :disabled="saving || transferring" @click="shareFull(active)"><Icon name="share-2" /> 分享整场回忆</button><button v-if="concert" :disabled="saving || transferring" @click="sharePublic()">只分享公共资料</button><button v-if="fragmentList.length && !selectedShare" @click="selectedShare = []">选择片段分享</button><button v-if="selectedShare" :disabled="!selectedShare.length" @click="shareSelection(active)">分享选中的 {{ selectedShare.length }} 个</button><button v-if="selectedShare" @click="selectedShare = null">取消选择</button></div><button type="button" class="delete-memory" :disabled="saving" @click="deleteMemory(active)">删除这场回忆</button></div>
           </template>
         </section>
 
@@ -693,6 +703,7 @@ onUnmounted(() => {
           <div class="panel"><h2>还有 {{ pending.length }} 场待整理</h2><p>打开回忆，把备忘和素材放进过程片段，整理好后标记「已整理」。</p><MemoryRows v-if="pending.length" :entries="pending" /><a v-else class="button" href="#memories">查看回忆</a></div>
         </section>
 
+        <PublicationComposer v-if="!loading && page === 'publish'" :initial-file="publicationFile" @busy="publicationBusy=$event" />
         <section v-if="!loading && page === 'settings'" class="settings-page" aria-labelledby="settings-title">
           <a class="back" :href="`#${settingsOrigin.id}`"><Icon name="chevron-left" /> 回到{{ settingsOrigin.label }}</a><h1 id="settings-title" ref="heading" tabindex="-1">设置</h1>
           <div class="settings-grid">
@@ -711,6 +722,7 @@ onUnmounted(() => {
             <input ref="importPicker" type="file" accept=".nexttime,.json" hidden @change="importFile" />
           </div>
           <div class="panel"><h2>应用版本</h2><p class="version">产品测试版 {{ version }}</p><p class="subtle">{{ updates.updateStatus.value }} · {{ updates.cached.value ? '离线页面已就绪' : '正在准备离线页面' }}</p><div class="actions"><button :disabled="!updates.canCheck.value" @click="updates.check(true)">检查更新</button><button type="button" class="danger" :disabled="saving || transferring || catalogUpdating || updates.applying.value" @click="resetDialog?.show()">重置应用</button><button type="button" @click="aboutDialog?.show()">关于NextTime</button></div></div>
+          <div class="panel"><h2>公开分享草稿</h2><p class="subtle">选择公开内容、预览并保存本机草稿。</p><a class="button" href="#publish" @click="publicationFile=undefined">管理发布草稿</a></div>
           <div class="panel"><h2>最近删除</h2><p>删除的回忆保留 30 天，可恢复或彻底删除。</p><a class="button" href="#trash">查看最近删除<span v-if="trash.length"> · {{ trash.length }} 场</span></a></div>
           <SmallDialog ref="aboutDialog" title="关于 NextTime"><div class="about-copy"><p>NextTime 是一本属于你的现场回忆册。</p><p>把想见的演出、走过的城市、听到的歌，以及照片、视频和当时的心情，留在同一段回忆里。下一次见面之前，也能随时回来看看。</p><p>演出资料由你主动下载，个人记录先保存在这台设备。愿每一次相见，都有迹可循。</p></div></SmallDialog>
           <section class="panel developer-card" aria-labelledby="developer-title">
@@ -738,7 +750,7 @@ onUnmounted(() => {
           <div v-if="activeReceived.links.length" class="panel"><h2>现场资料</h2><ul class="list sources"><li v-for="(link, index) in activeReceived.links" :key="index"><a :href="safeLink(link) ?? undefined" target="_blank" rel="noopener noreferrer" class="list-row">{{ sourceLinkLabel({url:link}) }} <Icon name="arrow-up-right" /></a></li></ul></div>
           <div v-if="activeReceived.fragments.length" class="timeline panel"><article v-for="(fragment, index) in activeReceived.fragments" :key="index"><span>{{ [fragment.stage && stages[fragment.stage], fragment.time.replace('T', ' '), fragment.place].filter(Boolean).join(' · ') }}</span><h3 v-if="fragmentHeading(fragment.title)">{{ fragmentHeading(fragment.title) }}</h3><p class="prose">{{ fragment.text }}</p><a v-if="safeLink(fragment.link)" :href="safeLink(fragment.link) ?? undefined" target="_blank" rel="noopener noreferrer">打开媒体链接</a><div v-if="media.some(file => file.fragmentId === fragment.id)" class="attachment-grid"><figure v-for="file in media.filter(file => file.fragmentId === fragment.id)" :key="file.id"><video v-if="file.blob.type.startsWith('video/')" :src="file.url" controls playsinline preload="metadata"></video><button v-else type="button" class="photo-thumbnail" :aria-label="`全屏查看 ${file.name}`" @click="photoViewer?.open(file)"><img :src="file.url" :alt="file.name" loading="lazy" /></button><figcaption>{{ file.name }}</figcaption></figure></div><a v-for="link in fragment.sourceLinks?.slice(1) ?? []" :key="link.url" :href="safeLink(link.url) ?? undefined" target="_blank" rel="noopener noreferrer">{{ link.title }}</a><label v-if="entries.length" class="copy-picker">收入我的回忆<select aria-label="收入我的回忆" :disabled="saving" @change="copyFragment(fragment, $event, activeReceived.title)"><option value="">选择一场回忆</option><option v-for="item in entries" :key="item.event.id" :value="item.event.id">{{ item.event.name }}</option></select></label></article></div>
         </section>
-        <section v-if="!loading && !['example', 'concerts', 'memories', 'new', 'footprints', 'assistant', 'settings', 'trash'].includes(page) && !(page === 'concert' && concert) && !(page === 'memory' && active) && !(page === 'received' && activeReceived)" class="empty"><h1 ref="heading" tabindex="-1">找不到这条记录</h1><a class="button" href="#memories">返回回忆</a></section>
+        <section v-if="!loading && !['example', 'concerts', 'memories', 'new', 'footprints', 'assistant', 'settings', 'trash', 'publish'].includes(page) && !(page === 'concert' && concert) && !(page === 'memory' && active) && !(page === 'received' && activeReceived)" class="empty"><h1 ref="heading" tabindex="-1">找不到这条记录</h1><a class="button" href="#memories">返回回忆</a></section>
         </div>
         <ArchivePreview v-if="importPreview" :input="importPreview" :saving="saving" :error="error" @confirm="confirmImport" @cancel="importPreview = null" />
         <div v-if="transferring" class="share-sheet panel" role="region" aria-label="文件处理进度"><p>{{ transferProgress.phase }} · {{ Math.round(transferProgress.completed / transferProgress.total * 100) }}%</p><progress :value="transferProgress.completed" :max="transferProgress.total" aria-label="文件处理进度"></progress><button type="button" @click="cancelTransfer">取消</button></div>
