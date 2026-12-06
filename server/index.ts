@@ -12,13 +12,13 @@ async function readBody(request:Request){
  const bytes=new Uint8Array(length);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.length;}
  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
 }
-export default {async fetch(request:Request,env:Env):Promise<Response>{
+export default {async fetch(request:Request,env:Env,context?:{waitUntil(work:Promise<unknown>):void}):Promise<Response>{
  const path=new URL(request.url).pathname;
  if(path.startsWith('/catalog/'))return new Response('Not found',{status:404});
  if(path.startsWith('/_AMapService/'))return handleAmap(request,env);
  if(!path.startsWith('/api/'))return env.ASSETS?.fetch(request)??new Response('Not found',{status:404});
  try{
-  const sharing=handleSharing(request,env);if(sharing)return sharing;
+  const sharing=await handleSharing(request,env,context?{defer:work=>context.waitUntil(work)}:{});if(sharing)return sharing;
   if(path==='/api/amap/config')return await handleAmap(request,env);
   if(path.startsWith('/api/catalog/'))return await handleCatalogRelay(request,env);
   if(path==='/api/status')return request.method==='GET'?json({authConfigured:authStatus(env).configured,database:!!env.DB,mediaStorage:false}):json({error:'method_not_allowed'},405);
