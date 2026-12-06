@@ -12,7 +12,9 @@
     "deploy": "npm run build && node scripts/deploy.mjs",
     "deploy:check": "npm run build && node scripts/deploy.mjs --dry-run",
     "generate:archive-validator": "node scripts/generate-archive-validator.mjs",
-    "check:public": "node scripts/check-public-source.mjs"
+    "check:public": "node scripts/check-public-source.mjs",
+    "check:server": "tsc --noEmit -p tsconfig.server.json",
+    "test:sharing-worker": "node scripts/sharing-worker-check.mjs"
   },
   "dependencies": {
     "@apple/mapkit-loader": "^1.0.0",

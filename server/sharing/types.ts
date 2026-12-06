@@ -1,0 +1,5 @@
+export interface SharingResult<T=Record<string,unknown>> {success:boolean;results:T[];meta:{changes:number;[key:string]:unknown}}
+export interface SharingStatement {bind(...values:unknown[]):SharingStatement;first<T=Record<string,unknown>>():Promise<T|null>;all<T=Record<string,unknown>>():Promise<SharingResult<T>>;run<T=Record<string,unknown>>():Promise<SharingResult<T>>}
+export interface SharingDatabase {prepare(sql:string):SharingStatement;batch<T=Record<string,unknown>>(statements:SharingStatement[]):Promise<SharingResult<T>[]>}
+export interface SharingBucket {get(key:string,options?:unknown):Promise<unknown>;put(key:string,value:ReadableStream|ArrayBuffer|Blob|string,options?:unknown):Promise<unknown>;delete(key:string|string[]):Promise<void>}
+export interface SharingEnv {SHARING_DB?:SharingDatabase;SHARING_MEDIA?:SharingBucket;APP_ORIGIN?:string;SHARING_AUTH_KEY?:string;SHARING_EMAIL_KEY?:string;SHARING_PROCESSOR_KEY?:string;SHARING_UPLOADS_ENABLED?:string;SHARING_SITE_BYTES?:string;SHARING_DAILY_DOWNLOAD_BYTES?:string;SHARING_DAILY_REQUESTS?:string;SHARING_PROCESSOR_CONCURRENCY?:string;SHARING_DAILY_EMAILS?:string}

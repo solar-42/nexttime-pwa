@@ -15,7 +15,7 @@ NextTime 是一个本地优先的演出与回忆 PWA：回忆、足迹、演出�
 
 ## 本地启动
 
-需要 Node.js 22.12+、npm。完整媒体测试另外需要 FFmpeg 6+ 和 FFprobe。复制示例只针对新克隆；已有私人配置请保留。
+需要 Node.js 22.13+、npm。完整媒体测试另外需要 FFmpeg 6+ 和 FFprobe。复制示例只针对新克隆；已有私人配置请保留。
 
 ```sh
 npm ci

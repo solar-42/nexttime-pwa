@@ -1,4 +1,5 @@
 import {handleAmap} from './amap';
+import {handleSharing} from './sharing/router';
 import {handleCatalogRelay} from './catalog-relay';
 import {authStatus,handleAuth,requireSession} from './auth';
 import type {Env} from './types';
@@ -17,6 +18,7 @@ export default {async fetch(request:Request,env:Env):Promise<Response>{
  if(path.startsWith('/_AMapService/'))return handleAmap(request,env);
  if(!path.startsWith('/api/'))return env.ASSETS?.fetch(request)??new Response('Not found',{status:404});
  try{
+  const sharing=handleSharing(request,env);if(sharing)return sharing;
   if(path==='/api/amap/config')return await handleAmap(request,env);
   if(path.startsWith('/api/catalog/'))return await handleCatalogRelay(request,env);
   if(path==='/api/status')return request.method==='GET'?json({authConfigured:authStatus(env).configured,database:!!env.DB,mediaStorage:false}):json({error:'method_not_allowed'},405);
